@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>FinanCloud | Dashboard Financeiro</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="financeiro.css">
+</head>
+<body>
+
+<header>
+    <a href="index.html"><img src="img/logo2-removebg-preview.png" alt=""></a>
+
+        <nav>
+            <a href="login.html">login</a>
+            <a href="funcionalidade.html">Funcionalidades</a>
+            <a href="sobre.html">Sobre</a>
+            <a href="contato.html">Contato</a>
+        </nav>
+</header>
+
+<main class="container">
+
+    <!-- DASHBOARD -->
+    <section class="dashboard">
+        <div class="card">
+            <h3>Clientes</h3>
+            <span id="totalClientes">0</span>
+        </div>
+        <div class="card">
+            <h3>Metas</h3>
+            <span id="totalMetas">0</span>
+        </div>
+        <div class="card">
+            <h3>Saldo Total</h3>
+            <span id="saldoTotal">R$ 0,00</span>
+        </div>
+    </section>
+
+    <!-- METAS -->
+    <section>
+        <h2>Metas Financeiras</h2>
+        <form id="metaForm">
+            <input type="text" placeholder="Nome da Meta" required id="metaNome">
+            <input type="number" placeholder="Valor Objetivo" required id="metaValor">
+            <input type="date" required id="metaPrazo">
+            <button>Adicionar Meta</button>
+        </form>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Meta</th>
+                    <th>Valor</th>
+                    <th>Prazo</th>
+                    <th>Progresso</th>
+                </tr>
+            </thead>
+            <tbody id="metaTabela"></tbody>
+        </table>
+    </section>
+
+    <!-- CLIENTES -->
+    <section>
+        <h2>Clientes</h2>
+        <form id="clienteForm">
+            <input type="text" placeholder="Nome" required id="clienteNome">
+            <input type="email" placeholder="Email" required id="clienteEmail">
+            <input type="text" placeholder="Telefone" required id="clienteTelefone">
+            <button>Adicionar Cliente</button>
+        </form>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Receita</th>
+                    <th>Despesas</th>
+                    <th>Saldo</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="clienteTabela"></tbody>
+        </table>
+    </section>
+
+</main>
+
+<script>
+    let metas = JSON.parse(localStorage.getItem("metas")) || [];
+let clientes = JSON.parse(localStorage.getItem("clientes")) || [];
+
+const metaTabela = document.getElementById("metaTabela");
+const clienteTabela = document.getElementById("clienteTabela");
+
+function salvarDados() {
+    localStorage.setItem("metas", JSON.stringify(metas));
+    localStorage.setItem("clientes", JSON.stringify(clientes));
+    atualizarDashboard();
+}
+
+function atualizarDashboard() {
+    document.getElementById("totalClientes").textContent = clientes.length;
+    document.getElementById("totalMetas").textContent = metas.length;
+
+    const saldo = clientes.reduce((total, c) => total + (c.receita - c.despesa), 0);
+    document.getElementById("saldoTotal").textContent = `R$ ${saldo.toFixed(2)}`;
+}
+
+/* METAS */
+document.getElementById("metaForm").addEventListener("submit", e => {
+    e.preventDefault();
+    metas.push({
+        nome: metaNome.value,
+        valor: Number(metaValor.value),
+        prazo: metaPrazo.value
+    });
+    salvarDados();
+    renderMetas();
+    e.target.reset();
+});
+
+function renderMetas() {
+    metaTabela.innerHTML = "";
+    metas.forEach(meta => {
+        metaTabela.innerHTML += `
+            <tr>
+                <td>${meta.nome}</td>
+                <td>R$ ${meta.valor}</td>
+                <td>${meta.prazo}</td>
+                <td>0%</td>
+            </tr>
+        `;
+    });
+}
+
+/* CLIENTES */
+document.getElementById("clienteForm").addEventListener("submit", e => {
+    e.preventDefault();
+    clientes.push({
+        nome: clienteNome.value,
+        receita: Math.floor(Math.random() * 10000),
+        despesa: Math.floor(Math.random() * 5000)
+    });
+    salvarDados();
+    renderClientes();
+    e.target.reset();
+});
+
+function renderClientes() {
+    clienteTabela.innerHTML = "";
+    clientes.forEach((c, i) => {
+        const saldo = c.receita - c.despesa;
+        clienteTabela.innerHTML += `
+            <tr>
+                <td>${c.nome}</td>
+                <td>R$ ${c.receita}</td>
+                <td>R$ ${c.despesa}</td>
+                <td class="${saldo >= 0 ? 'saldo-positivo' : 'saldo-negativo'}">
+                    R$ ${saldo}
+                </td>
+                <td>
+                    <button onclick="removerCliente(${i})">🗑️</button>
+                </td>
+            </tr>
+        `;
+    });
+}
+
+function removerCliente(index) {
+    if (confirm("Deseja remover este cliente?")) {
+        clientes.splice(index, 1);
+        salvarDados();
+        renderClientes();
+    }
+}
+
+/* INIT */
+renderMetas();
+renderClientes();
+atualizarDashboard();
+
+ function renderMetas() {
+    metaTabela.innerHTML = "";
+    metas.forEach((meta, i) => {
+        metaTabela.innerHTML += `
+            <tr>
+                <td>${meta.nome}</td>
+                <td>R$ ${meta.valor}</td>
+                <td>${meta.prazo}</td>
+                <td>0%</td>
+                <td>
+                    <button onclick="removerMeta(${i})">🗑️</button>
+                </td>
+            </tr>
+        `;
+    });
+}
+
+function removerMeta(index) {
+    if (confirm("Deseja remover esta meta?")) {
+        metas.splice(index, 1);
+        salvarDados();
+        renderMetas();
+    }
+}
+
+
+metas.push({
+    nome: metaNome.value,
+    valor: Number(metaValor.value),
+    prazo: metaPrazo.value,
+    guardado: 0
+});
+
+</script>
+</body>
+</html>

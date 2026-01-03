@@ -1,0 +1,129 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f8;
+            color: #333;
+        }
+
+        header {
+            background-color: #0d47a1;
+            color: #fff;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        header img {
+            height: 170px;
+        }
+
+        nav a {
+            text-transform: uppercase;
+            color: #fff;
+            margin-left: 20px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .introducao {
+            background: linear-gradient(135deg, #1565c0, #1e88e5);
+            color: #fff;
+            padding: 80px 40px;
+            text-align: center;
+        }
+
+        .introducao h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .introducao p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .introducao button {
+            padding: 15px 30px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            background-color: #fff;
+            color: #1565c0;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+         .introducao button:hover {
+            background-color: rgb(226, 220, 220);
+         }
+
+        .section {
+            padding: 60px 40px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .section h3 {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 40px;
+        }
+
+        .section2 {
+            padding: 60px 40px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .section2 h3 {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 40px;
+        }
+
+
+
+        .quadros {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .quadros-card {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .quadros-card h4 {
+            margin-bottom: 15px;
+            color: #0d47a1;
+        }
+
+        .sobre {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        footer {
+            background-color: #0d47a1;
+            color: #fff;
+            text-align: center;
+            padding: 30px 13px;
+            margin-top: 60px;
+        }
